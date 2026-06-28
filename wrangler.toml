@@ -1,0 +1,6 @@
+# Cloudflare Workers 配置（问题诊断台 LLM 代理）。
+# 部署：wrangler login → wrangler secret put DEEPSEEK_API_KEY → wrangler deploy
+# key 通过 `wrangler secret put` 存平台，绝不写进本文件或 git。
+name = "growth-teardown-diag"
+main = "worker.js"
+compatibility_date = "2026-01-01"
