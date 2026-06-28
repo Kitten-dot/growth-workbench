@@ -47,7 +47,7 @@ const DIAG_PROXY_URL = (function () {
     const h = (typeof location !== 'undefined' && location.hostname) ? location.hostname : '';
     const isLocal = h === '' || h === 'localhost' || h === '127.0.0.1';
     // 阶段2：把下面的 workers.dev 换成你部署后的真实地址
-    return isLocal ? 'http://127.0.0.1:8787/diagnose' : 'https://REPLACE-WITH-YOUR-WORKER.workers.dev/diagnose';
+    return isLocal ? 'http://127.0.0.1:8787/diagnose' : 'https://growth-proxy.871180221.workers.dev/diagnose';
   } catch (e) { return 'http://127.0.0.1:8787/diagnose'; }
 })();
 
