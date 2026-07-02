@@ -5,6 +5,15 @@
   // jsc 桩 / SSR 守卫：无 document 或 querySelectorAll 直接退出，不抛错、不污染渲染验证。
   if (typeof document === 'undefined' || !document.querySelectorAll) return;
 
+  // 首次加载若 URL 带锚点（如分享出去的 .../#cases），清掉 hash 并回到首页顶部，
+  // 避免一打开就跳到案例库；站内导航点击不重载页面，不受影响。
+  if (typeof window !== 'undefined' && window.location && window.location.hash) {
+    if (window.history && window.history.replaceState) {
+      window.history.replaceState(null, '', window.location.pathname + window.location.search);
+    }
+    if (typeof window.scrollTo === 'function') window.scrollTo(0, 0);
+  }
+
   var reduce = (typeof matchMedia === 'function') &&
     matchMedia('(prefers-reduced-motion: reduce)').matches;
 

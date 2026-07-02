@@ -170,7 +170,14 @@ function renderMethodList() {
       '<div class="mc-detail" id="mc-' + mid + '">' + methodDetail(m) + '</div></div>';
   }).join('');
 }
-function toggleMethod(id) { const el = $('mc-' + id); if (el && el.innerHTML.trim()) el.classList.toggle('open'); }
+function toggleMethod(id) {
+  const el = $('mc-' + id);
+  if (el && el.innerHTML.trim()) {
+    el.classList.toggle('open');
+    // 埋点：方法卡展开（只记展开，不记收起）
+    if (el.classList.contains('open') && typeof trackEvent === 'function') trackEvent('view_method', { id: id });
+  }
+}
 
 // ===== 渲染：匹配结果 =====
 function dotsFor(score) { const n = Math.max(1, Math.round(score / 100 * 5)); return '●'.repeat(n) + '○'.repeat(5 - n); }

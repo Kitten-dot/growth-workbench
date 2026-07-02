@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>运营策略工作台</title>
   <link rel="stylesheet" href="style.css" />
+  <!-- 网站统计（Umami）：访问量/访客/来源 + 自定义事件 diagnose（推演使用次数）。后台 cloud.umami.is -->
+  <script defer src="https://cloud.umami.is/script.js" data-website-id="d81bd901-b690-40fc-add3-d328524dbf71"></script>
 </head>
 <body>
   <!-- 顶部导航栏（sticky 毛玻璃）-->
@@ -27,12 +29,12 @@
       <div class="hero-copy">
         <span class="pill">● 持续更新中</span>
         <h1>运营策略<span class="hl">工作台</span></h1>
-        <p class="hero-sub">拆解产品运营经典案例 → 沉淀可复用方法池 → 结合 AI 生成你的运营策略 → 真实数据复盘、回灌方法池。<br>—— 帮产品运营越用越准的策略闭环。</p>
+        <p class="hero-sub">拆解经典运营案例 <i class="sep">→</i> 沉淀可复用方法池 <i class="sep">→</i> AI 推演专属策略 <i class="sep">→</i> 真实数据复盘回灌</p>
+        <p class="hero-tagline">让产品运营，越用越准的策略闭环</p>
         <div class="hero-cta">
           <a class="btn-primary" href="#diagnose">⚡ 一键推演增长策略 →</a>
           <a class="btn-ghost" href="#cases">浏览案例</a>
         </div>
-        <p class="hero-trust">by 杜佳明 · 应用心理学硕士 // 影石 Insta360 用研实习生 · 用研洞察 + 数据驱动</p>
       </div>
       <div class="hero-art" aria-hidden="true">
         <div class="art-card art-main">
@@ -114,7 +116,9 @@
       <div class="section-head">
         <span class="pill">● 策略匹配</span>
         <h2>运营策略匹配台</h2>
-        <p class="lead">输入你的产品类型和运营问题<br>平台结合运营方法池 + AI 大模型<br>按「定义 → 拆解 → 归因 → 策略 → 验证」五步生成分层运营策略。<br>策略优先从案例库 / 方法池迁移，模型不可用时自动降级为离线规则匹配。</p>
+        <p class="lead">输入你的产品类型和运营问题，平台结合<b>运营方法池 + AI 大模型</b>，按五步链路生成分层运营策略。</p>
+        <p class="flow-steps"><span>定义</span><span>拆解</span><span>归因</span><span>策略</span><span>验证</span></p>
+        <p class="lead-note">策略优先从案例库 / 方法池迁移；模型不可用时，自动降级为离线规则匹配。</p>
       </div>
       <div class="method-filter" id="d-type-chips"></div>
       <div class="match-form diag-form">
@@ -177,7 +181,7 @@
 
   <footer>
     <div class="wrap">
-      <p>运营策略工作台 · 静态站点（可部署 GitHub Pages）</p>
+      <p>运营策略工作台 · 静态站点</p>
       <p class="foot-note">⚠️ 案例拆解为作者基于公开信息的个人推演与方法论演示，所涉指标、阈值与数据均非官方真实数据，仅供学习参考。</p>
     </div>
   </footer>

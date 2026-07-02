@@ -148,6 +148,7 @@ function toggleCase(i) {
 function openCaseById(id) {
   const c = isArr(CASES) ? CASES.find((x) => x && x.id === id) : null;
   if (!c) return;
+  if (typeof trackEvent === 'function') trackEvent('view_case', { id: id }); // 埋点：案例互动
   const body = $('case-modal-body');
   if (body) {
     const srcTag = isArr(c.sources) ? `<div class="source-tag">🔗 数据来源：${c.sources.join(' / ')}</div>` : '';
@@ -158,6 +159,7 @@ function openCaseById(id) {
 
 // 飞轮第四步「校准」：把各案例的「复盘校准」单独汇总成合集（只取 retrospective，不展开完整八步拆解）
 function openRetroCollection() {
+  if (typeof trackEvent === 'function') trackEvent('view_retro'); // 埋点：复盘合集（飞轮第4步）
   const body = $('retro-collection-body');
   if (body) {
     const html = (isArr(CASES) ? CASES : []).map((c) => {
@@ -171,6 +173,7 @@ function openRetroCollection() {
 
 // —— 计算器 ——
 function calcLtv() {
+  if (typeof trackEvent === 'function') trackEvent('use_calc', { calc: 'ltv' }); // 埋点：计算器
   const ltv = num('arpu') * (num('margin') / 100) * num('life');
   const cac = num('cac');
   const ratio = cac ? ltv / cac : 0;
@@ -183,6 +186,7 @@ function calcLtv() {
 }
 
 function calcFunnel() {
+  if (typeof trackEvent === 'function') trackEvent('use_calc', { calc: 'funnel' }); // 埋点：计算器
   const exp = num('f1'), clk = num('f2'), cvt = num('f3'), rep = num('f4');
   const fmt = (x, y) => (y ? (x / y * 100).toFixed(1) + '%' : '—');
   const cvr = clk ? (cvt / clk * 100) : 0;
@@ -195,6 +199,7 @@ function calcFunnel() {
 }
 
 function calcRoi() {
+  if (typeof trackEvent === 'function') trackEvent('use_calc', { calc: 'roi' }); // 埋点：计算器
   const rev = num('rev'), cost = num('cost');
   const roi = cost ? (rev - cost) / cost : 0;
   let read;
@@ -207,7 +212,13 @@ function calcRoi() {
 }
 
 // —— 通用弹窗（计算器 / 七步拆解框架等，按 id 开关）——
-function openModal(id) { const m = $(id); if (m && m.classList) m.classList.add('open'); }
+function openModal(id) {
+  // 埋点：工具弹窗使用（案例/复盘弹窗已在各自函数单独埋，这里只记工具类）
+  if (typeof trackEvent === 'function' && (id === 'metrics-modal' || id === 'framework-modal')) {
+    trackEvent('use_tool', { tool: id });
+  }
+  const m = $(id); if (m && m.classList) m.classList.add('open');
+}
 function closeModal(id) { const m = $(id); if (m && m.classList) m.classList.remove('open'); }
 function modalBgClose(e) { if (e && e.target && e.target.classList && e.target.classList.contains('modal-overlay') && e.target.id) closeModal(e.target.id); }
 if (typeof document !== 'undefined' && document.addEventListener) {

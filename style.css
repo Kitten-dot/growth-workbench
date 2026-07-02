@@ -25,7 +25,7 @@
   --shadow-modal: 0 24px 60px rgba(15,23,42,.22), 0 0 0 1px var(--border);
   /* radius / 字体 / 缓动 */
   --r-card: 16px; --r-ctrl: 8px; --r-pill: 999px; --r-icon: 12px;
-  --font-sans: "PingFang SC", system-ui, -apple-system, "Microsoft YaHei", "Segoe UI", Roboto, sans-serif;
+  --font-sans: "Microsoft YaHei", "微软雅黑", "PingFang SC", "Hiragino Sans GB", "Heiti SC", "SimHei", "黑体", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   --ease: cubic-bezier(0.16, 1, 0.3, 1); --dur: 220ms; --dur-slow: 300ms;
   /* 分类色（高饱和去「软紫」；5 维度互相区分；growth 复用 good 绿做正向语义）*/
@@ -88,7 +88,10 @@ body::before {
 .hero-grid { position: relative; z-index: 1; display: grid; grid-template-columns: 1.1fr .9fr; gap: 48px; align-items: center; }
 .hero-copy h1 { font-size: clamp(32px,6vw,54px); font-weight: 680; line-height: 1.12; letter-spacing: -.02em; color: var(--fg); margin: 16px 0 0; }
 .hero-copy h1 .hl { white-space: nowrap; background: var(--gradient-accent); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: transparent; }
-.hero-sub { color: var(--fg-muted); font-size: clamp(15px,1.6vw,17px); line-height: 1.7; margin: 18px 0 0; max-width: 30em; }
+.hero-sub { color: var(--fg-muted); font-size: clamp(15px,1.6vw,17px); line-height: 1.7; margin: 18px 0 0; max-width: 32em; }
+.hero-sub .sep { font-style: normal; color: var(--accent); opacity: .55; margin: 0 .15em; font-weight: 600; }
+.hero-tagline { color: var(--fg); font-size: clamp(14px,1.4vw,15px); font-weight: 600; margin: 12px 0 0; letter-spacing: .01em; }
+.hero-tagline::before { content: ""; display: inline-block; width: 22px; height: 2px; background: var(--accent); border-radius: 2px; vertical-align: middle; margin-right: 10px; opacity: .7; }
 .hero-cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
 .btn-primary {
   background: var(--gradient-accent); color: #fff; text-decoration: none; font-size: 15px; font-weight: 500;
@@ -129,6 +132,19 @@ h2 {
 }
 h3 { font-size: 17px; margin: 26px 0 12px; color: var(--fg-muted); }
 .lead { color: var(--fg-muted); margin-bottom: 18px; }
+.lead b { color: var(--fg); font-weight: 600; }
+/* 五步流程徽章序列（替代 br 硬换行的「定义→拆解→归因→策略→验证」）*/
+.flow-steps { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 14px 0; padding: 0; }
+.flow-steps span {
+  font-size: 13px; font-weight: 600; color: var(--accent);
+  background: var(--accent-weak); border: 1px solid var(--accent-border);
+  border-radius: var(--r-pill); padding: 4px 14px; white-space: nowrap;
+}
+.flow-steps span + span::before {
+  content: "→"; color: var(--fg-muted); opacity: .5; font-weight: 400;
+  margin: 0 4px 0 -4px;
+}
+.lead-note { color: var(--fg-muted); font-size: 13px; line-height: 1.65; opacity: .85; margin: 8px 0 0; padding-left: 14px; border-left: 2px solid var(--border); }
 
 /* 章节标签药丸（.pill 元素：mono 大写小字 + 圆点）*/
 .pill {

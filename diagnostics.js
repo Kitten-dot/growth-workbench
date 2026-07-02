@@ -9,6 +9,14 @@ function escapeHtml(s) {
     return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
   });
 }
+// 统计埋点：安全封装，统计工具(Umami)未加载/被拦时静默跳过，绝不影响主流程
+function trackEvent(name, data) {
+  try {
+    if (typeof window !== 'undefined' && window.umami && typeof window.umami.track === 'function') {
+      window.umami.track(name, data || {});
+    }
+  } catch (e) { /* 统计失败不阻断功能 */ }
+}
 function caseTitleById(id) {
   if (typeof CASES === 'undefined' || !isArr(CASES)) return id;
   const c = CASES.find(function (x) { return x && x.id === id; });
@@ -83,6 +91,7 @@ async function runDiagnose() {
   const d = collectDiagInput();
   if (!d.problem && !d.product) { renderDiagError('请至少填写「业务问题」或「产品类型」，我才能开始诊断。'); return; }
   const cand = pickCandidates(d);
+  trackEvent('diagnose'); // 埋点：用户真正发起一次推演（统计「使用推演工具」的次数）
   renderDiagLoading();
   try {
     const data = await fetchWithTimeout(DIAG_PROXY_URL, buildDiagPayload(d, cand), DIAG_TIMEOUT_MS);
@@ -103,6 +112,7 @@ function renderDiagResult(data, cand) {
   const out = $('diag-result'); if (!out) return;
   const result = data && data.result;
   if (!result || typeof result !== 'object') { renderDegraded(cand, '返回结构异常'); return; }
+  trackEvent('diagnose_success'); // 埋点：AI 推演成功出策略（算推演完成率）
   let html = renderDisclaimer();
   DIAG_STEPS.forEach(function (step) { html += renderStep(step, result, cand); });
   if (result.disclaimer) html += '<p class="diag-foot">' + escapeHtml(result.disclaimer) + '</p>';
@@ -170,6 +180,7 @@ function toggleStrategyMethod(id) { const el = $(id); if (el && el.innerHTML.tri
 // —— 渲染：降级（纯 matchMethods 离线，无 LLM）——
 function renderDegraded(cand, reason) {
   const out = $('diag-result'); if (!out) return;
+  trackEvent('diagnose_degraded', { reason: reason || '' }); // 埋点：推演降级/失败（算降级率）
   let html = '<div class="diag-degraded">⚠️ AI 匹配暂不可用' + (reason ? '（' + escapeHtml(reason) + '）' : '') + '，以下是方法池的离线匹配结果（规则版，无 LLM）：</div>';
   if (cand && cand.best) {
     html += '<div class="result-block"><div class="rb-title">🥇 最相关打法</div>' + resultCard(cand.best) + '</div>';
